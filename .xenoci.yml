@@ -1,0 +1,19 @@
+# XenoCI 설정 (리뷰 + 수정). 기본 브랜치에 머지된 이 파일만 읽습니다, PR 이 바꾼 값은 그 PR 에 쓰이지 않습니다.
+# 키 설명: https://xenoci.com/docs#config
+
+review:
+  language: ko          # 리뷰 코멘트 언어: ko | en
+  ignore: []            # 리뷰에서 뺄 파일, 예: ["docs/**", "*.lock"]
+  # focus: "보안과 결제 경로를 먼저 봐 주세요"
+  # rules:
+  #   - "API 응답에 내부 오류 문구를 그대로 내보내지 않는다"
+
+fix:
+  enabled: true         # false 면 리뷰만 하고 AI 수정은 하지 않습니다
+  max_tries: 3          # PR 하나에 AI 수정 시도 횟수 1~3
+
+merge:
+  auto: false           # true 면 검증이 끝난 PR 을 사람 승인 없이 머지합니다
+
+# build:
+#   run: ["npm ci", "npm test"]   # 비워 두면 저장소에서 찾은 명령으로 빌드합니다
